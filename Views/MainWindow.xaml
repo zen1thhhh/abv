@@ -1,0 +1,92 @@
+﻿<Window x:Class="LurieNikitaMoneyManager.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:LurieNikitaMoneyManager.ViewModels"
+        xmlns:views="clr-namespace:LurieNikitaMoneyManager.Views"
+        Title="Money Manager"
+        WindowState="Maximized"
+        Background="#F5F7FA"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- 🔥 Связь ViewModel → View через DataTemplates -->
+        <DataTemplate DataType="{x:Type vm:OverviewViewModel}">
+            <views:OverviewPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TransactionsViewModel}">
+            <views:TransactionsPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CategoriesViewModel}">
+            <views:CategoriesPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RemindersViewModel}">
+            <views:RemindersPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+            <views:ReportsPage />
+        </DataTemplate>
+        <!-- 🔥 НОВОЕ: Связь для Настроек -->
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsPage />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковое меню -->
+        <Border Grid.Column="0" Background="#34495E">
+            <StackPanel Margin="0,30,0,0">
+                <TextBlock Text="Money Manager" Foreground="White" FontSize="18" FontWeight="Bold"
+                           HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+                <Button Content="Обзор" Width="160" Height="35" Margin="0,5"
+                        Background="Transparent" Foreground="White" BorderThickness="0"
+                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
+                        Command="{Binding NavigateOverviewCommand}"/>
+
+                <Button Content="Транзакции" Width="160" Height="35" Margin="0,5"
+                        Background="Transparent" Foreground="White" BorderThickness="0"
+                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
+                        Command="{Binding NavigateTransactionsCommand}"/>
+
+                <Button Content="Категории" Width="160" Height="35" Margin="0,5"
+                        Background="Transparent" Foreground="White" BorderThickness="0"
+                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
+                        Command="{Binding NavigateCategoriesCommand}"/>
+
+                <Button Content="Напоминания" Width="160" Height="35" Margin="0,5"
+                        Background="Transparent" Foreground="White" BorderThickness="0"
+                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
+                        Command="{Binding NavigateRemindersCommand}"/>
+
+                <Button Content="Отчёты" Width="160" Height="35" Margin="0,5"
+                        Background="Transparent" Foreground="White" BorderThickness="0"
+                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
+                        Command="{Binding NavigateReportsCommand}"/>
+
+                <!-- 🔥 Кнопка Настройки -->
+                <Button Content="Настройки" Width="160" Height="35" Margin="0,5"
+                        Background="Transparent" Foreground="White" BorderThickness="0"
+                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
+                        Command="{Binding NavigateSettingsCommand}"/>
+
+                <Button Content="+ Транзакция" Width="160" Height="35" Margin="0,20,0,0" 
+                        Background="#27AE60" Foreground="White" BorderThickness="0"
+                        HorizontalContentAlignment="Center" Padding="20,0" FontSize="14"
+                        Command="{Binding AddTransactionCommand}"/>
+
+                <Button Content="Выйти" Width="160" Height="35" Margin="0,40,0,0"
+                        Background="#E74C3C" Foreground="White" BorderThickness="0"
+                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
+                        Command="{Binding LogoutCommand}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Область контента (сюда подгружаются страницы) -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}"/>
+    </Grid>
+</Window>

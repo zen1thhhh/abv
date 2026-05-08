@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="LurieNikitaMoneyManager.Views.CategoriesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F7FA">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Управление категориями" FontSize="24" FontWeight="SemiBold" 
+                   Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <!-- Форма добавления -->
+        <Border Grid.Row="1" Background="White" Padding="20" CornerRadius="8" 
+                BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="120"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Название категории" FontWeight="Medium" Foreground="#34495E" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding NewCategoryName, UpdateSourceTrigger=PropertyChanged}" 
+                             Padding="8,6" Background="White" BorderBrush="#D1D5DB" BorderThickness="1"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Тип" FontWeight="Medium" Foreground="#34495E" Margin="0,0,0,5"/>
+                    <ComboBox SelectedItem="{Binding NewCategoryType}" 
+                              Padding="8,6" Background="White" BorderBrush="#D1D5DB" BorderThickness="1">
+                        <ComboBoxItem Content="Расход"/>
+                        <ComboBoxItem Content="Доход"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <Button Grid.Column="4" Content="Добавить" Command="{Binding AddCommand}" 
+                        Background="#27AE60" Foreground="White" BorderThickness="0" 
+                        Padding="0,8" FontWeight="SemiBold" VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+
+        <!-- Таблица категорий -->
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Categories}" AutoGenerateColumns="False"
+                  Background="White" BorderBrush="#D1D5DB" BorderThickness="1"
+                  CanUserAddRows="False" IsReadOnly="True" FontSize="14"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                  AlternatingRowBackground="#F9FAFB">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding TypeLabel}" Width="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding TypeColor}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Системная" Binding="{Binding IsDefaultText}" Width="100"/>
+                <DataGridTemplateColumn Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Удалить" 
+                                    Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                                    CommandParameter="{Binding}"
+                                    IsEnabled="{Binding CanDelete}" 
+                                    Background="#E74C3C" Foreground="White" BorderThickness="0" 
+                                    Padding="8,4" Margin="4"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

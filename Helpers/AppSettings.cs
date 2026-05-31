@@ -1,4 +1,4 @@
-﻿namespace LurieNikitaMoneyManager.Helpers
+﻿namespace ArturAyrapetyanMoneyManager.Helpers
 {
     public static class AppSettings
     {

@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 
-namespace LurieNikitaMoneyManager.ViewModels
+namespace ArturAyrapetyanMoneyManager.ViewModels
 {
     public abstract class BaseViewModel : INotifyPropertyChanged
     {
@@ -12,8 +12,7 @@ namespace LurieNikitaMoneyManager.ViewModels
         protected void OnPropertyChanged([CallerMemberName] string name = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-            // ❌ УДАЛЕНО: CommandManager.InvalidateRequerySuggested();
-            // Это вызывало фриз при каждом нажатии клавиши.
+
         }
 
         protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string name = null)

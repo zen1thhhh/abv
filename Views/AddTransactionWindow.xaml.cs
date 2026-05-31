@@ -1,6 +1,7 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
 
-namespace LurieNikitaMoneyManager.Views
+namespace ArturAyrapetyanMoneyManager.Views
 {
     public partial class AddTransactionWindow : Window
     {

@@ -2,17 +2,16 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
-using LurieNikitaMoneyManager.Helpers;
-using LurieNikitaMoneyManager.Models;
+using ArturAyrapetyanMoneyManager.Helpers;
+using ArturAyrapetyanMoneyManager.Models;
 
-namespace LurieNikitaMoneyManager.Services
+namespace ArturAyrapetyanMoneyManager.Services
 {
     public class CategoryService
     {
         public async Task<List<CategoryModel>> GetCategoriesAsync(int userId)
         {
             var list = new List<CategoryModel>();
-            // Забираем пользовательские + системные (где UserId IS NULL)
             string query = @"SELECT Id, Name, Type, IsDefault 
                              FROM Categories 
                              WHERE UserId = @UserId OR UserId IS NULL 
@@ -49,14 +48,27 @@ namespace LurieNikitaMoneyManager.Services
                 cmd.Parameters.AddWithValue("@Name", name.Trim());
                 cmd.Parameters.AddWithValue("@Type", type);
                 cmd.Parameters.AddWithValue("@UserId", userId);
-                await conn.OpenAsync();
-                return await cmd.ExecuteNonQueryAsync() > 0;
+
+                try
+                {
+                    await conn.OpenAsync();
+                    await cmd.ExecuteNonQueryAsync();
+                    return true;
+                }
+                catch (Microsoft.Data.SqlClient.SqlException ex) when (ex.Number == 2627)
+                {
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Ошибка добавления категории: {ex.Message}");
+                    return false; 
+                }
             }
         }
 
         public async Task<bool> DeleteCategoryAsync(int id)
         {
-            // Запрещаем удаление системных категорий
             string query = "DELETE FROM Categories WHERE Id = @Id AND IsDefault = 0";
             using (var conn = DatabaseConnection.GetSqlConnection())
             using (var cmd = new SqlCommand(query, conn))

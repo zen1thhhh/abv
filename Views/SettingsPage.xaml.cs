@@ -1,6 +1,6 @@
 ﻿using System.Windows.Controls;
 
-namespace LurieNikitaMoneyManager.Views
+namespace ArturAyrapetyanMoneyManager.Views
 {
     public partial class SettingsPage : UserControl
     {

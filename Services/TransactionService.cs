@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
-using LurieNikitaMoneyManager.Helpers;
-using LurieNikitaMoneyManager.Models;
+using ArturAyrapetyanMoneyManager.Helpers;
+using ArturAyrapetyanMoneyManager.Models;
 
-namespace LurieNikitaMoneyManager.Services
+namespace ArturAyrapetyanMoneyManager.Services
 {
     public class TransactionService
     {
@@ -66,11 +66,9 @@ namespace LurieNikitaMoneyManager.Services
             }
         }
 
-        public async Task<bool> AddTransactionAsync(int userId, string categoryName,
-            string amountStr, string type, DateTime date, string description)
+        public async Task<bool> AddTransactionAsync(int userId, string categoryName, string amountStr, string type, DateTime date, string description, string currency)
         {
-            if (!decimal.TryParse(amountStr, out decimal amount) || amount <= 0)
-                return false;
+            if (!decimal.TryParse(amountStr, out decimal amount) || amount <= 0) return false;
 
             try
             {
@@ -81,8 +79,8 @@ namespace LurieNikitaMoneyManager.Services
                     int categoryId = await GetOrCreateCategoryIdAsync(conn, userId, categoryName, type);
                     int accountId = await GetOrCreateDefaultAccountAsync(conn, userId);
 
-                    string query = @"INSERT INTO Transactions (UserId, AccountId, CategoryId, Amount, Type, Date, Description) 
-                                     VALUES (@UserId, @AccountId, @CategoryId, @Amount, @Type, @Date, @Description)";
+                    string query = @"INSERT INTO Transactions (UserId, AccountId, CategoryId, Amount, Type, Date, Description, Currency) 
+                             VALUES (@UserId, @AccountId, @CategoryId, @Amount, @Type, @Date, @Description, @Currency)";
 
                     using (var cmd = new SqlCommand(query, conn))
                     {
@@ -93,6 +91,7 @@ namespace LurieNikitaMoneyManager.Services
                         cmd.Parameters.AddWithValue("@Type", type);
                         cmd.Parameters.AddWithValue("@Date", date);
                         cmd.Parameters.AddWithValue("@Description", string.IsNullOrWhiteSpace(description) ? (object)DBNull.Value : description);
+                        cmd.Parameters.AddWithValue("@Currency", currency);
 
                         await cmd.ExecuteNonQueryAsync();
                     }

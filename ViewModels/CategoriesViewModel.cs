@@ -2,10 +2,10 @@
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
-using LurieNikitaMoneyManager.Models;
-using LurieNikitaMoneyManager.Services;
+using ArturAyrapetyanMoneyManager.Models;
+using ArturAyrapetyanMoneyManager.Services;
 
-namespace LurieNikitaMoneyManager.ViewModels
+namespace ArturAyrapetyanMoneyManager.ViewModels
 {
     public class CategoriesViewModel : BaseViewModel
     {
@@ -80,7 +80,6 @@ namespace LurieNikitaMoneyManager.ViewModels
         {
             if (parameter is CategoryModel cat)
             {
-                // 1. Спрашиваем подтверждение
                 var result = MessageBox.Show($"Удалить категорию «{cat.Name}»?\nЭто действие нельзя отменить.",
                                              "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
@@ -88,17 +87,15 @@ namespace LurieNikitaMoneyManager.ViewModels
                 {
                     try
                     {
-                        // 2. Пытаемся удалить
                         bool success = await _categoryService.DeleteCategoryAsync(cat.Id);
 
                         if (success)
                         {
-                            await LoadCategoriesAsync(); // Обновляем список
+                            await LoadCategoriesAsync(); 
                         }
                     }
                     catch (Microsoft.Data.SqlClient.SqlException ex)
                     {
-                        // 3. Если ошибка связана с ограничениями (код 547 - FK violation)
                         if (ex.Number == 547)
                         {
                             MessageBox.Show($"Невозможно удалить категорию «{cat.Name}».\n\nОна используется в существующих транзакциях. Сначала удалите или измените транзакции, использующие эту категорию.",
@@ -106,7 +103,6 @@ namespace LurieNikitaMoneyManager.ViewModels
                         }
                         else
                         {
-                            // Любая другая ошибка SQL
                             MessageBox.Show("Ошибка базы данных: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }

@@ -1,15 +1,17 @@
-﻿using LurieNikitaMoneyManager.Services;
-using LurieNikitaMoneyManager.Views;
+﻿using ArturAyrapetyanMoneyManager.Services;
+using ArturAyrapetyanMoneyManager.Views;
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
-namespace LurieNikitaMoneyManager.ViewModels
+namespace ArturAyrapetyanMoneyManager.ViewModels
 {
     public class AddTransactionViewModel : BaseViewModel
     {
         private readonly int _userId;
         private readonly Action _onTransactionAdded;
+        private readonly Action _closeWindow;
 
         private string _categoryName = string.Empty;
         public string CategoryName
@@ -28,13 +30,14 @@ namespace LurieNikitaMoneyManager.ViewModels
         public ICommand SaveCommand { get; }
         public ICommand CancelCommand { get; }
 
-        public AddTransactionViewModel(int userId, Action onTransactionAdded)
+        public AddTransactionViewModel(int userId, Action onTransactionAdded, Action closeWindow)
         {
             _userId = userId;
             _onTransactionAdded = onTransactionAdded;
+            _closeWindow = closeWindow;
 
             SaveCommand = new RelayCommand(_ => ExecuteSave(), _ => CanSave());
-            CancelCommand = new RelayCommand(_ => ExecuteCancel());
+            CancelCommand = new RelayCommand(_ => _closeWindow?.Invoke());
         }
 
         private bool CanSave()
@@ -47,46 +50,58 @@ namespace LurieNikitaMoneyManager.ViewModels
         {
             try
             {
-                // Определяем тип (Доход/Расход)
-                var window = Application.Current.Windows[Application.Current.Windows.Count - 1];
-                var type = "Expense";
-                if (window is AddTransactionWindow win && win.TypeCombo.SelectedIndex == 1)
-                {
-                    type = "Income";
-                }
+                var window = Application.Current.Windows
+                    .OfType<AddTransactionWindow>()
+                    .FirstOrDefault();
 
-                // Вызываем сервис сохранения (передаем null вместо описания)
-                var service = new TransactionService();
-                bool success = await service.AddTransactionAsync(
-                    _userId,
-                    CategoryName,
-                    Amount,
-                    type,
-                    DateTime.Now,
-                    null); // Описание не передаем
+                System.Diagnostics.Debug.WriteLine($"[DEBUG] Window type: {window?.GetType().Name}");
 
-                if (success)
+                if (window != null)
                 {
-                    _onTransactionAdded?.Invoke(); // Обновляем график
-                    ExecuteCancel();
+                    int typeIndex = window.TypeCombo.SelectedIndex;
+                    int currencyIndex = window.CurrencyCombo.SelectedIndex;
+
+                    System.Diagnostics.Debug.WriteLine($"[DEBUG] TypeCombo.SelectedIndex = {typeIndex}");
+                    System.Diagnostics.Debug.WriteLine($"[DEBUG] CurrencyCombo.SelectedIndex = {currencyIndex}");
+
+                    var typeForDb = typeIndex == 1 ? "Income" : "Expense";
+                    System.Diagnostics.Debug.WriteLine($"[DEBUG] Type for DB: {typeForDb}");
+
+                    var currency = currencyIndex == 1 ? "USD" : currencyIndex == 2 ? "EUR" : "RUB";
+                    System.Diagnostics.Debug.WriteLine($"[DEBUG] Currency: {currency}");
+
+                    var service = new TransactionService();
+                    bool success = await service.AddTransactionAsync(
+                        _userId,
+                        CategoryName,
+                        Amount,
+                        typeForDb,
+                        DateTime.Now,
+                        null,
+                        currency);
+
+                    System.Diagnostics.Debug.WriteLine($"[DEBUG] Save result: {success}");
+
+                    if (success)
+                    {
+                        _onTransactionAdded?.Invoke();
+                        _closeWindow?.Invoke();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Ошибка при сохранении!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Ошибка при сохранении!", "Ошибка",
-                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Не удалось найти окно AddTransactionWindow!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Diagnostics.Debug.WriteLine($"[DEBUG] Exception: {ex.Message}");
+                MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-        }
-
-        private void ExecuteCancel()
-        {
-            var window = Application.Current.Windows[Application.Current.Windows.Count - 1];
-            window?.Close();
         }
     }
 }

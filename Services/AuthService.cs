@@ -2,9 +2,9 @@
 using System.Data;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
-using LurieNikitaMoneyManager.Helpers;
+using ArturAyrapetyanMoneyManager.Helpers;
 
-namespace LurieNikitaMoneyManager.Services
+namespace ArturAyrapetyanMoneyManager.Services
 {
     public class AuthService : IAuthService
     {
@@ -30,7 +30,7 @@ namespace LurieNikitaMoneyManager.Services
                     await cmd.ExecuteNonQueryAsync();
                     return true;
                 }
-                catch (SqlException ex) when (ex.Number == 2627) // Нарушение уникальности
+                catch (SqlException ex) when (ex.Number == 2627) 
                 {
                     return false;
                 }

@@ -1,4 +1,4 @@
-﻿namespace LurieNikitaMoneyManager.Models
+﻿namespace ArturAyrapetyanMoneyManager.Models
 {
     public class CategoryStat
     {

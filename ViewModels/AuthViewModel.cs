@@ -1,11 +1,11 @@
-﻿using LurieNikitaMoneyManager.Services;
-using LurieNikitaMoneyManager.Views;
+﻿using ArturAyrapetyanMoneyManager.Services;
+using ArturAyrapetyanMoneyManager.Views;
 using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
-namespace LurieNikitaMoneyManager.ViewModels
+namespace ArturAyrapetyanMoneyManager.ViewModels
 {
     public class AuthViewModel : BaseViewModel
     {
@@ -56,7 +56,6 @@ namespace LurieNikitaMoneyManager.ViewModels
                 {
                     _canExecute = value;
                     OnPropertyChanged();
-                    // ✅ Вызываем только при реальном изменении доступности кнопки
                     CommandManager.InvalidateRequerySuggested();
                 }
             }
@@ -78,6 +77,14 @@ namespace LurieNikitaMoneyManager.ViewModels
             bool isValid = !string.IsNullOrWhiteSpace(Username) && !string.IsNullOrWhiteSpace(Password);
             CanExecute = isValid;
         }
+        private async void ExecuteLogin()
+        {
+            System.Diagnostics.Debug.WriteLine($"[AuthViewModel] Username: {Username}");
+            System.Diagnostics.Debug.WriteLine($"[AuthViewModel] Password: {Password}");
+            System.Diagnostics.Debug.WriteLine($"[AuthViewModel] Password is null: {Password == null}");
+            System.Diagnostics.Debug.WriteLine($"[AuthViewModel] Password is empty: {string.IsNullOrEmpty(Password)}");
+
+        }
 
         private async void ExecuteAuth()
         {
@@ -89,14 +96,11 @@ namespace LurieNikitaMoneyManager.ViewModels
                     int userId = await _authService.LoginAsync(Username, Password);
                     if (userId > 0)
                     {
-                        // 1. Сначала создаём главное окно
                         var mainWindow = new Views.MainWindow(userId, Username);
 
-                        // 2. Назначаем его главным ДО закрытия авторизации
                         Application.Current.MainWindow = mainWindow;
                         mainWindow.Show();
 
-                        // 3. Только теперь закрываем окно входа
                         var authWindow = Application.Current.Windows.OfType<AuthWindow>().FirstOrDefault();
                         authWindow?.Close();
                     }

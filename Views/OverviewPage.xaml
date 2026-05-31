@@ -1,79 +1,60 @@
-﻿<UserControl x:Class="LurieNikitaMoneyManager.Views.OverviewPage"
+﻿<UserControl x:Class="ArturAyrapetyanMoneyManager.Views.OverviewPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
-             Background="#F5F7FA">
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Обзор финансов" FontSize="28" FontWeight="Bold" Foreground="#2D3748" Margin="0,0,0,20"/>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid Margin="30">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-
-            <TextBlock Grid.Row="0" Text="Обзор финансов" FontSize="24" FontWeight="SemiBold" 
-                       Foreground="#2C3E50" Margin="0,0,0,20"/>
-
-            <!-- Карточки с суммами -->
-            <UniformGrid Grid.Row="1" Rows="1" Columns="3" Margin="0,0,0,30">
-                <!-- Доход -->
-                <Border Background="White" CornerRadius="8" Padding="20" Margin="5" BorderBrush="#E0E0E0" BorderThickness="1">
+        <StackPanel Grid.Row="1">
+            <!-- Карточки итогов -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <Border Background="#EBF8FF" CornerRadius="12" Padding="20" Width="200" Margin="0,0,20,0">
                     <StackPanel>
-                        <TextBlock Text="Доходы за месяц" Foreground="#7F8C8D" FontSize="14" Margin="0,0,0,5"/>
-                        <TextBlock Text="{Binding TotalIncome, StringFormat='{}{0} ₽'}" Foreground="#27AE60" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="Доходы" FontSize="14" Foreground="#4A5568"/>
+                        <TextBlock Text="{Binding TotalIncome, StringFormat={}{0:N2} ₽}" FontSize="22" FontWeight="Bold" Foreground="#2B6CB0"/>
                     </StackPanel>
                 </Border>
-
-                <!-- Расход -->
-                <Border Background="White" CornerRadius="8" Padding="20" Margin="5" BorderBrush="#E0E0E0" BorderThickness="1">
+                <Border Background="#FED7D7" CornerRadius="12" Padding="20" Width="200" Margin="0,0,20,0">
                     <StackPanel>
-                        <TextBlock Text="Расходы за месяц" Foreground="#7F8C8D" FontSize="14" Margin="0,0,0,5"/>
-                        <TextBlock Text="{Binding TotalExpense, StringFormat='{}{0} ₽'}" Foreground="#E74C3C" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="Расходы" FontSize="14" Foreground="#4A5568"/>
+                        <TextBlock Text="{Binding TotalExpense, StringFormat={}{0:N2} ₽}" FontSize="22" FontWeight="Bold" Foreground="#E53E3E"/>
                     </StackPanel>
                 </Border>
-
-                <!-- Баланс -->
-                <Border Background="White" CornerRadius="8" Padding="20" Margin="5" BorderBrush="#E0E0E0" BorderThickness="1">
+                <Border Background="#C6F6D5" CornerRadius="12" Padding="20" Width="200">
                     <StackPanel>
-                        <TextBlock Text="Ваш баланс" Foreground="#7F8C8D" FontSize="14" Margin="0,0,0,5"/>
-                        <TextBlock Text="{Binding Balance, StringFormat='{}{0} ₽'}" Foreground="#2C3E50" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="Баланс" FontSize="14" Foreground="#4A5568"/>
+                        <TextBlock Text="{Binding Balance, StringFormat={}{0:N2} ₽}" FontSize="22" FontWeight="Bold" Foreground="#38A169"/>
                     </StackPanel>
                 </Border>
-            </UniformGrid>
+            </StackPanel>
 
             <!-- Графики -->
-            <Grid Grid.Row="2">
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="30"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- График расходов -->
-                <Border Background="White" Padding="20" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-                        <TextBlock Text="📉 Структура расходов" FontSize="18" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,0,0,15"/>
-                        <lvc:PieChart Grid.Row="1" Series="{Binding ExpenseSeries}" LegendLocation="Right" InnerRadius="45"/>
-                    </Grid>
+                <Border Background="White" CornerRadius="12" Padding="15" Margin="0,0,10,0" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Расходы по категориям" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <!-- Убрали DataLabels отсюда -->
+                        <lvc:PieChart Series="{Binding ExpenseSeries}" Height="250" LegendLocation="Right"/>
+                    </StackPanel>
                 </Border>
 
-                <!-- График доходов -->
-                <Border Grid.Column="2" Background="White" Padding="20" CornerRadius="8" BorderBrush="#E0E0E0" BorderThickness="1">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-                        <TextBlock Text="📈 Структура доходов" FontSize="18" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,0,0,15"/>
-                        <lvc:PieChart Grid.Row="1" Series="{Binding IncomeSeries}" LegendLocation="Right" InnerRadius="45"/>
-                    </Grid>
+                <Border Background="White" CornerRadius="12" Padding="15" Margin="10,0,0,0" BorderBrush="#E2E8F0" BorderThickness="1" Grid.Column="1">
+                    <StackPanel>
+                        <TextBlock Text="Доходы по категориям" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <!-- Убрали DataLabels отсюда -->
+                        <lvc:PieChart Series="{Binding IncomeSeries}" Height="250" LegendLocation="Right"/>
+                    </StackPanel>
                 </Border>
             </Grid>
-        </Grid>
-    </ScrollViewer>
+        </StackPanel>
+    </Grid>
 </UserControl>

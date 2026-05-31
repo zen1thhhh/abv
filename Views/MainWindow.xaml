@@ -1,92 +1,105 @@
-﻿<Window x:Class="LurieNikitaMoneyManager.Views.MainWindow"
+﻿<Window x:Class="ArturAyrapetyanMoneyManager.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="clr-namespace:LurieNikitaMoneyManager.ViewModels"
-        xmlns:views="clr-namespace:LurieNikitaMoneyManager.Views"
-        Title="Money Manager"
-        WindowState="Maximized"
-        Background="#F5F7FA"
-        WindowStartupLocation="CenterScreen">
-
+        xmlns:vm="clr-namespace:ArturAyrapetyanMoneyManager.ViewModels"
+        xmlns:views="clr-namespace:ArturAyrapetyanMoneyManager.Views"
+        Title="Money Manager" WindowState="Maximized" WindowStyle="None" ResizeMode="NoResize"
+        Background="#F8F9FA">
     <Window.Resources>
-        <!-- 🔥 Связь ViewModel → View через DataTemplates -->
         <DataTemplate DataType="{x:Type vm:OverviewViewModel}">
-            <views:OverviewPage />
+            <views:OverviewPage/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:TransactionsViewModel}">
-            <views:TransactionsPage />
+            <views:TransactionsPage/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:CategoriesViewModel}">
-            <views:CategoriesPage />
+            <views:CategoriesPage/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:RemindersViewModel}">
-            <views:RemindersPage />
+            <views:RemindersPage/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
-            <views:ReportsPage />
+            <views:ReportsPage/>
         </DataTemplate>
-        <!-- 🔥 НОВОЕ: Связь для Настроек -->
         <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
-            <views:SettingsPage />
+            <views:SettingsPage/>
         </DataTemplate>
+
+        <Style TargetType="Button" x:Key="NavBtn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#4A5568"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#EDF2F7"/>
+                    <Setter Property="Foreground" Value="#2D3748"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="260"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Боковое меню -->
-        <Border Grid.Column="0" Background="#34495E">
-            <StackPanel Margin="0,30,0,0">
-                <TextBlock Text="Money Manager" Foreground="White" FontSize="18" FontWeight="Bold"
-                           HorizontalAlignment="Center" Margin="0,0,0,30"/>
+        <Border Background="#FFFFFF" Grid.Column="0" BorderBrush="#E2E8F0" BorderThickness="0,0,1,0">
+            <Grid Margin="20,30,20,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                <Button Content="Обзор" Width="160" Height="35" Margin="0,5"
-                        Background="Transparent" Foreground="White" BorderThickness="0"
-                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
-                        Command="{Binding NavigateOverviewCommand}"/>
+                <StackPanel Grid.Row="0" Margin="0,0,0,25">
+                    <TextBlock Text="💰 Money Manager" FontSize="22" FontWeight="Bold" Foreground="#2D3748"/>
+                </StackPanel>
 
-                <Button Content="Транзакции" Width="160" Height="35" Margin="0,5"
-                        Background="Transparent" Foreground="White" BorderThickness="0"
-                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
-                        Command="{Binding NavigateTransactionsCommand}"/>
+                <Border Grid.Row="1" Background="#EBF8FF" CornerRadius="8" Padding="12" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Авторизован как:" FontSize="11" Foreground="#4A5568"/>
+                        <TextBlock Text="Пользователь" FontSize="14" FontWeight="SemiBold" Foreground="#2B6CB0"/>
+                    </StackPanel>
+                </Border>
 
-                <Button Content="Категории" Width="160" Height="35" Margin="0,5"
-                        Background="Transparent" Foreground="White" BorderThickness="0"
-                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
-                        Command="{Binding NavigateCategoriesCommand}"/>
+                <StackPanel Grid.Row="2">
+                    <Button Content="📊 Обзор" Command="{Binding NavigateOverviewCommand}" Style="{StaticResource NavBtn}"/>
+                    <Button Content="💳 Транзакции" Command="{Binding NavigateTransactionsCommand}" Style="{StaticResource NavBtn}"/>
+                    <Button Content="🏷️ Категории" Command="{Binding NavigateCategoriesCommand}" Style="{StaticResource NavBtn}"/>
+                    <Button Content="🔔 Напоминания" Command="{Binding NavigateRemindersCommand}" Style="{StaticResource NavBtn}"/>
+                    <Button Content="📈 Отчёты" Command="{Binding NavigateReportsCommand}" Style="{StaticResource NavBtn}"/>
+                    <Button Content="⚙️ Настройки" Command="{Binding NavigateSettingsCommand}" Style="{StaticResource NavBtn}"/>
+                </StackPanel>
 
-                <Button Content="Напоминания" Width="160" Height="35" Margin="0,5"
-                        Background="Transparent" Foreground="White" BorderThickness="0"
-                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
-                        Command="{Binding NavigateRemindersCommand}"/>
+                <Button Grid.Row="3" Content="➕ Добавить транзакцию" Background="#3182CE" Foreground="White" Padding="12" Margin="0,15,0,5"
+                        Command="{Binding AddTransactionCommand}" FontWeight="SemiBold" Cursor="Hand" BorderThickness="0"/>
 
-                <Button Content="Отчёты" Width="160" Height="35" Margin="0,5"
-                        Background="Transparent" Foreground="White" BorderThickness="0"
-                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
-                        Command="{Binding NavigateReportsCommand}"/>
-
-                <!-- 🔥 Кнопка Настройки -->
-                <Button Content="Настройки" Width="160" Height="35" Margin="0,5"
-                        Background="Transparent" Foreground="White" BorderThickness="0"
-                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
-                        Command="{Binding NavigateSettingsCommand}"/>
-
-                <Button Content="+ Транзакция" Width="160" Height="35" Margin="0,20,0,0" 
-                        Background="#27AE60" Foreground="White" BorderThickness="0"
-                        HorizontalContentAlignment="Center" Padding="20,0" FontSize="14"
-                        Command="{Binding AddTransactionCommand}"/>
-
-                <Button Content="Выйти" Width="160" Height="35" Margin="0,40,0,0"
-                        Background="#E74C3C" Foreground="White" BorderThickness="0"
-                        HorizontalContentAlignment="Left" Padding="20,0" FontSize="14"
-                        Command="{Binding LogoutCommand}"/>
-            </StackPanel>
+                <Button Grid.Row="4" Content="🚪 Выйти из системы" Background="Transparent" Foreground="#E53E3E" Padding="12" Margin="0,10,0,0"
+                        Command="{Binding LogoutCommand}" BorderThickness="0" Cursor="Hand"/>
+            </Grid>
         </Border>
 
-        <!-- Область контента (сюда подгружаются страницы) -->
-        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}"/>
+        <Grid Grid.Column="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,25,0">
+                <Button Content="_" Width="32" Height="32" Background="#E2E8F0" BorderThickness="0" Cursor="Hand" Click="Minimize_Click"/>
+                <Button Content="✕" Width="32" Height="32" Background="#FED7D7" BorderThickness="0" Cursor="Hand" Click="Close_Click"/>
+            </StackPanel>
+            <ContentControl Content="{Binding CurrentPage}" Margin="30,55,30,30"/>
+        </Grid>
     </Grid>
 </Window>

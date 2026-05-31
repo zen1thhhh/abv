@@ -1,13 +1,14 @@
 ﻿using System;
 
-namespace LurieNikitaMoneyManager.Models
+namespace ArturAyrapetyanMoneyManager.Models
 {
     public class TransactionModel
     {
-        public int Id { get; set; }          // 🔥 ДОБАВЛЕНО: необходимо для удаления
+        public int Id { get; set; }
         public DateTime Date { get; set; }
         public string CategoryName { get; set; }
-        public string Type { get; set; }     // "Income" или "Expense"
+        public string Type { get; set; }
         public double Amount { get; set; }
+        public string Currency { get; set; } = "RUB"; 
     }
 }

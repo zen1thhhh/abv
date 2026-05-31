@@ -2,17 +2,16 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
-using LurieNikitaMoneyManager.Helpers;
-using LurieNikitaMoneyManager.Models;
+using ArturAyrapetyanMoneyManager.Helpers;
+using ArturAyrapetyanMoneyManager.Models;
 
-namespace LurieNikitaMoneyManager.Services
+namespace ArturAyrapetyanMoneyManager.Services
 {
     public class ReportsService
     {
         public async Task<List<CategoryStat>> GetStatsByCategoryAsync(int userId, string type, DateTime startDate, DateTime endDate)
         {
             var stats = new List<CategoryStat>();
-            // Исправленный запрос: ISNULL защищает от NULL, явный SUM
             string query = @"
                 SELECT c.Name, ISNULL(SUM(t.Amount), 0) AS Total 
                 FROM Transactions t
@@ -26,7 +25,7 @@ namespace LurieNikitaMoneyManager.Services
             using (var cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@Type", type); // "Income" или "Expense"
+                cmd.Parameters.AddWithValue("@Type", type); 
                 cmd.Parameters.AddWithValue("@Start", startDate);
                 cmd.Parameters.AddWithValue("@End", endDate);
 

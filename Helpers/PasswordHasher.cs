@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Security.Cryptography;
 
-namespace LurieNikitaMoneyManager.Helpers
+namespace ArturAyrapetyanMoneyManager.Helpers
 {
     public static class PasswordHasher
     {
@@ -40,6 +40,7 @@ namespace LurieNikitaMoneyManager.Helpers
 
             return Convert.ToBase64String(hashBytes);
         }
+
 
         public static bool VerifyPassword(string password, string storedHash)
         {

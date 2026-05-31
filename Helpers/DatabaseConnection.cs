@@ -3,15 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Data.SqlClient;  // 🔥 Важно: именно Microsoft, не System!
+using Microsoft.Data.SqlClient;  
 
-namespace LurieNikitaMoneyManager.Helpers
+namespace ArturAyrapetyanMoneyManager.Helpers
 {
     public static class DatabaseConnection
     {
-        // ⚠️ Замените "Server=.\SQLEXPRESS" на имя вашего сервера
         private static readonly string ConnectionString =
-            @"Server=nikita;Database=MoneyManagerDB;Integrated Security=True;TrustServerCertificate=True;";
+            @"Server=DESKTOP-C6J9CD1;Database=MoneyManagerDB2;Integrated Security=True;TrustServerCertificate=True;";
 
         public static SqlConnection GetSqlConnection()
         {

@@ -2,17 +2,16 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
-using LurieNikitaMoneyManager.Helpers;
-using LurieNikitaMoneyManager.Models;
+using ArturAyrapetyanMoneyManager.Helpers;
+using ArturAyrapetyanMoneyManager.Models;
 
-namespace LurieNikitaMoneyManager.Services
+namespace ArturAyrapetyanMoneyManager.Services
 {
     public class ReminderService
     {
         public async Task<List<ReminderModel>> GetRemindersAsync(int userId)
         {
             var list = new List<ReminderModel>();
-            // Используем столбец RemindAt, который мы создали в БД
             string query = "SELECT Id, Title, Message, RemindAt, IsDismissed FROM Reminders WHERE UserId = @UserId ORDER BY RemindAt DESC";
 
             using (var conn = DatabaseConnection.GetSqlConnection())

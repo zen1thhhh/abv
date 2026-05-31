@@ -1,8 +1,8 @@
 ﻿using System.Windows;
-using LurieNikitaMoneyManager.Services;
-using LurieNikitaMoneyManager.ViewModels;
+using ArturAyrapetyanMoneyManager.Services;
+using ArturAyrapetyanMoneyManager.ViewModels;
 
-namespace LurieNikitaMoneyManager.Views
+namespace ArturAyrapetyanMoneyManager.Views
 {
     public partial class AuthWindow : Window
     {
@@ -10,11 +10,11 @@ namespace LurieNikitaMoneyManager.Views
         {
             InitializeComponent();
 
-            // ✅ Создаём сервисы и ViewModel
+
             var authService = new AuthService();
             DataContext = new AuthViewModel(authService);
 
-            // ✅ Синхронизация пароля: UI -> ViewModel
+
             PasswordBox.PasswordChanged += (s, e) =>
             {
                 if (DataContext is AuthViewModel vm)

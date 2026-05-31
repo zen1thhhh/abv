@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Windows;
-using LurieNikitaMoneyManager.ViewModels;
+using ArturAyrapetyanMoneyManager.ViewModels;
 
-namespace LurieNikitaMoneyManager.Views
+namespace ArturAyrapetyanMoneyManager.Views
 {
     public partial class MainWindow : Window
     {
@@ -11,7 +11,6 @@ namespace LurieNikitaMoneyManager.Views
             InitializeComponent();
             try
             {
-                // Назначаем главное окно ДО открытия
                 Application.Current.MainWindow = this;
                 DataContext = new MainViewModel(userId, username);
             }
@@ -20,6 +19,16 @@ namespace LurieNikitaMoneyManager.Views
                 MessageBox.Show($"Не удалось загрузить главное окно:\n{ex.Message}",
                     "Ошибка инициализации", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void Minimize_Click(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = WindowState.Minimized;
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
         }
     }
 }

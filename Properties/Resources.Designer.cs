@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LurieNikitaMoneyManager.Properties
+namespace ArturAyrapetyanMoneyManager.Properties
 {
 
 
@@ -44,7 +44,7 @@ namespace LurieNikitaMoneyManager.Properties
             {
                 if ((resourceMan == null))
                 {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("LurieNikitaMoneyManager.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ArturAyrapetyanMoneyManager.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;

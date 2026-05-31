@@ -1,31 +1,35 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 
-namespace LurieNikitaMoneyManager.Helpers
+namespace ArturAyrapetyanMoneyManager.Helpers
 {
     public static class PasswordHelper
     {
         public static readonly DependencyProperty PasswordProperty =
             DependencyProperty.RegisterAttached("Password", typeof(string), typeof(PasswordHelper),
-                new FrameworkPropertyMetadata(string.Empty, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnPasswordChanged));
+                new FrameworkPropertyMetadata(string.Empty, OnPasswordPropertyChanged));
 
-        public static void SetPassword(DependencyObject obj, string value) => obj.SetValue(PasswordProperty, value);
-        public static string GetPassword(DependencyObject obj) => (string)obj.GetValue(PasswordProperty);
+        public static void SetPassword(DependencyObject dp, string value) => dp.SetValue(PasswordProperty, value);
+        public static string GetPassword(DependencyObject dp) => (string)dp.GetValue(PasswordProperty);
 
-        private static void OnPasswordChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+        private static void OnPasswordPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (sender is PasswordBox box)
+            if (d is PasswordBox passwordBox)
             {
-                box.PasswordChanged -= Box_PasswordChanged;
-                box.Password = e.NewValue as string;
-                box.PasswordChanged += Box_PasswordChanged;
+                passwordBox.PasswordChanged -= PasswordBox_PasswordChanged;
+                passwordBox.Password = (string)e.NewValue;
+                passwordBox.PasswordChanged += PasswordBox_PasswordChanged;
             }
         }
 
-        private static void Box_PasswordChanged(object sender, RoutedEventArgs e)
+        private static void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
         {
-            if (sender is PasswordBox box)
-                SetPassword(box, box.Password);
+            if (sender is PasswordBox passwordBox)
+            {
+                passwordBox.PasswordChanged -= PasswordBox_PasswordChanged;
+                SetPassword(passwordBox, passwordBox.Password);
+                passwordBox.PasswordChanged += PasswordBox_PasswordChanged;
+            }
         }
     }
 }

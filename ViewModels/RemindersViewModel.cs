@@ -3,10 +3,10 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
-using LurieNikitaMoneyManager.Models;
-using LurieNikitaMoneyManager.Services;
+using ArturAyrapetyanMoneyManager.Models;
+using ArturAyrapetyanMoneyManager.Services;
 
-namespace LurieNikitaMoneyManager.ViewModels
+namespace ArturAyrapetyanMoneyManager.ViewModels
 {
     public class RemindersViewModel : BaseViewModel
     {
@@ -65,7 +65,12 @@ namespace LurieNikitaMoneyManager.ViewModels
             var data = await _reminderService.GetRemindersAsync(_currentUserId);
             Reminders = new ObservableCollection<ReminderModel>(data);
         }
-
+        public async Task DismissReminderAsync(int id)
+        {
+            bool success = await _reminderService.DismissReminderAsync(id);
+            if (success)
+                await LoadRemindersAsync();
+        }
         private async void ExecuteAdd()
         {
             bool success = await _reminderService.AddReminderAsync(_currentUserId, NewTitle, NewMessage, SelectedDate);

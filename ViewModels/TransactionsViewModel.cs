@@ -5,17 +5,18 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
-using LurieNikitaMoneyManager.Services;
-using LurieNikitaMoneyManager.Models;
+using ArturAyrapetyanMoneyManager.Services;
+using ArturAyrapetyanMoneyManager.Models;
 
-namespace LurieNikitaMoneyManager.ViewModels
+namespace ArturAyrapetyanMoneyManager.ViewModels
 {
     public class TransactionsViewModel : BaseViewModel
     {
         private readonly TransactionService _transactionService;
         private readonly int _currentUserId;
-
+        private readonly string _currency;
         private ObservableCollection<TransactionDisplay> _transactions;
+
         public ObservableCollection<TransactionDisplay> Transactions
         {
             get => _transactions;
@@ -24,9 +25,10 @@ namespace LurieNikitaMoneyManager.ViewModels
 
         public ICommand DeleteCommand { get; }
 
-        public TransactionsViewModel(int userId)
+        public TransactionsViewModel(int userId, string currency = "RUB")
         {
             _currentUserId = userId;
+            _currency = currency;
             _transactionService = new TransactionService();
             Transactions = new ObservableCollection<TransactionDisplay>();
             DeleteCommand = new RelayCommand(ExecuteDelete);
@@ -59,6 +61,7 @@ namespace LurieNikitaMoneyManager.ViewModels
                             CategoryName = t.CategoryName ?? "Без категории",
                             Type = t.Type == "Income" ? "Доход" : "Расход",
                             Amount = t.Amount,
+                            Currency = t.Currency, 
                             TypeColor = t.Type == "Income" ? Brushes.Green : Brushes.Red
                         });
                     }
@@ -79,8 +82,10 @@ namespace LurieNikitaMoneyManager.ViewModels
         {
             if (parameter is TransactionDisplay transaction)
             {
+                string currencySymbol = GetCurrencySymbol(transaction.Currency);
+
                 var result = MessageBox.Show(
-                    $"Удалить транзакцию?\n\n{transaction.Date:dd.MM.yyyy} | {transaction.CategoryName} | {transaction.Amount} ₽",
+                    $"Удалить транзакцию?\n\n{transaction.Date:dd.MM.yyyy} | {transaction.CategoryName} | {transaction.Amount} {currencySymbol}",
                     "Подтверждение",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
@@ -101,6 +106,13 @@ namespace LurieNikitaMoneyManager.ViewModels
                 }
             }
         }
+
+        private string GetCurrencySymbol(string currency)
+        {
+            if (currency == "USD") return "$";
+            if (currency == "EUR") return "€";
+            return "₽"; 
+        }
     }
 
     public class TransactionDisplay
@@ -110,6 +122,7 @@ namespace LurieNikitaMoneyManager.ViewModels
         public string CategoryName { get; set; }
         public string Type { get; set; }
         public double Amount { get; set; }
+        public string Currency { get; set; } = "RUB"; 
         public Brush TypeColor { get; set; }
     }
 }

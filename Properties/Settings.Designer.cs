@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LurieNikitaMoneyManager.Properties
+namespace ArturAyrapetyanMoneyManager.Properties
 {
 
 

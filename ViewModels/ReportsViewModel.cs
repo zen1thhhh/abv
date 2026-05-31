@@ -5,18 +5,19 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
-using LurieNikitaMoneyManager.Models;
-using LurieNikitaMoneyManager.Services;
+using ArturAyrapetyanMoneyManager.Models;
+using ArturAyrapetyanMoneyManager.Services;
 using Microsoft.Win32;
 
-namespace LurieNikitaMoneyManager.ViewModels
+namespace ArturAyrapetyanMoneyManager.ViewModels
 {
     public class ReportsViewModel : BaseViewModel
     {
         private readonly ReportsService _reportsService;
         private readonly int _currentUserId;
-
+        private readonly string _currency;
         private ObservableCollection<ReportItemModel> _reportItems;
+
         public ObservableCollection<ReportItemModel> ReportItems
         {
             get => _reportItems;
@@ -45,7 +46,6 @@ namespace LurieNikitaMoneyManager.ViewModels
             }
         }
 
-        // Итоги
         private double _totalIncome;
         public double TotalIncome
         {
@@ -62,9 +62,10 @@ namespace LurieNikitaMoneyManager.ViewModels
 
         public ICommand ExportCommand { get; }
 
-        public ReportsViewModel(int userId)
+        public ReportsViewModel(int userId, string currency = "RUB")
         {
             _currentUserId = userId;
+            _currency = currency;
             _reportsService = new ReportsService();
             ReportItems = new ObservableCollection<ReportItemModel>();
             ExportCommand = new RelayCommand(_ => ExecuteExport());
@@ -83,7 +84,6 @@ namespace LurieNikitaMoneyManager.ViewModels
                 var data = await _reportsService.GetDetailedReportAsync(_currentUserId, StartDate, EndDate);
                 ReportItems = new ObservableCollection<ReportItemModel>(data);
 
-                // Считаем итоги
                 TotalIncome = data.Where(x => x.Type == "Income").Sum(x => x.Amount);
                 TotalExpense = data.Where(x => x.Type == "Expense").Sum(x => x.Amount);
             }
@@ -105,7 +105,6 @@ namespace LurieNikitaMoneyManager.ViewModels
             {
                 try
                 {
-                    // 🔥 UTF8Encoding(true) добавляет BOM, который Excel понимает как UTF-8
                     using (var writer = new StreamWriter(saveFileDialog.FileName, false, new System.Text.UTF8Encoding(true)))
                     {
                         writer.WriteLine("Дата;Тип;Категория;Сумма");

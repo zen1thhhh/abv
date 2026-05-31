@@ -1,14 +1,18 @@
 ﻿using System.Windows;
 using System.Windows.Input;
-using LurieNikitaMoneyManager.Views;
+using ArturAyrapetyanMoneyManager.Views;
+using ArturAyrapetyanMoneyManager.ViewModels;
+using Microsoft.Data.SqlClient;
+using ArturAyrapetyanMoneyManager.Helpers;
 
-namespace LurieNikitaMoneyManager.ViewModels
+namespace ArturAyrapetyanMoneyManager.ViewModels
 {
     public class MainViewModel : BaseViewModel
     {
         private readonly int _currentUserId;
-
+        private readonly string _userCurrency;
         private object _currentPage;
+
         public object CurrentPage
         {
             get => _currentPage;
@@ -24,9 +28,10 @@ namespace LurieNikitaMoneyManager.ViewModels
         public ICommand AddTransactionCommand { get; }
         public ICommand LogoutCommand { get; }
 
-        public MainViewModel(int userId, string username)
+        public MainViewModel(int userId, string username, string currency = "RUB")
         {
             _currentUserId = userId;
+            _userCurrency = currency;
 
             NavigateOverviewCommand = new RelayCommand(_ => LoadOverview());
             NavigateTransactionsCommand = new RelayCommand(_ => LoadTransactions());
@@ -40,25 +45,28 @@ namespace LurieNikitaMoneyManager.ViewModels
             LoadOverview();
         }
 
-        private void LoadOverview() => CurrentPage = new OverviewViewModel(_currentUserId);
-        private void LoadTransactions() => CurrentPage = new TransactionsViewModel(_currentUserId);
+        private void LoadOverview() => CurrentPage = new OverviewViewModel(_currentUserId, _userCurrency);
+        private void LoadTransactions() => CurrentPage = new TransactionsViewModel(_currentUserId, _userCurrency);
         private void LoadCategories() => CurrentPage = new CategoriesViewModel(_currentUserId);
         private void LoadReminders() => CurrentPage = new RemindersViewModel(_currentUserId);
-        private void LoadReports() => CurrentPage = new ReportsViewModel(_currentUserId);
+        private void LoadReports() => CurrentPage = new ReportsViewModel(_currentUserId, _userCurrency);
         private void LoadSettings() => CurrentPage = new SettingsViewModel(_currentUserId);
 
         private void OpenAddTransactionWindow()
         {
             var addWindow = new AddTransactionWindow
             {
-                Owner = Application.Current.MainWindow,
-                DataContext = new AddTransactionViewModel(_currentUserId, () =>
-                {
-                    if (CurrentPage is OverviewViewModel) LoadOverview();
-                    else if (CurrentPage is TransactionsViewModel) LoadTransactions();
-                    else if (CurrentPage is ReportsViewModel) LoadReports();
-                })
+                Owner = Application.Current.MainWindow
             };
+
+            var viewModel = new AddTransactionViewModel(_currentUserId, () =>
+            {
+                if (CurrentPage is OverviewViewModel) LoadOverview();
+                else if (CurrentPage is TransactionsViewModel) LoadTransactions();
+                else if (CurrentPage is ReportsViewModel) LoadReports();
+            }, addWindow.Close); 
+
+            addWindow.DataContext = viewModel;
             addWindow.ShowDialog();
         }
 

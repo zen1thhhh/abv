@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Media;
 
-namespace LurieNikitaMoneyManager.Models
+namespace ArturAyrapetyanMoneyManager.Models
 {
     public class ReportItemModel
     {

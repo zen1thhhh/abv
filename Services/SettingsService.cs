@@ -1,9 +1,9 @@
-﻿using LurieNikitaMoneyManager.Helpers;
+﻿using ArturAyrapetyanMoneyManager.Helpers;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Threading.Tasks;
 
-namespace LurieNikitaMoneyManager.Services
+namespace ArturAyrapetyanMoneyManager.Services
 {
     public class SettingsService
     {

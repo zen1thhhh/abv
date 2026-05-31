@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 
-namespace LurieNikitaMoneyManager.Converters
+namespace ArturAyrapetyanMoneyManager.Converters
 {
     public class InvertedBooleanToVisibilityConverter : IValueConverter
     {
